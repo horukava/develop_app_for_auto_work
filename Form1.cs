@@ -18,10 +18,18 @@ namespace NIR
         public Form1()
         {
             InitializeComponent();
-            BuildSearchPanel();
+
+            var buttonDoc = new Button
+            {
+                Text = "Документ…",
+                Location = new Point(456, 8),
+                Size = new Size(110, 24)
+            };
+            buttonDoc.Click += buttonDoc_Click;
+            Controls.Add(buttonDoc);
         }
 
-        // ---------- Панель поиска по каждому критерию ----------
+        //  Панель поиска по каждому критерию 
 
         private void BuildSearchPanel()
         {
@@ -62,6 +70,14 @@ namespace NIR
             dataGridView1.Size = new Size(625, 362);
         }
 
+        private void buttonDoc_Click(object sender, EventArgs e)
+        {
+            using (var form = new DocumentForm())
+            {
+                form.ShowDialog(this);
+            }
+        }
+
         private void AddSearchBox(GroupBox parent, string key, string placeholder, int x, int y, int width)
         {
             var tb = new TextBox
@@ -82,7 +98,7 @@ namespace NIR
             parent.Controls.Add(tb);
         }
 
-        // ---------- Загрузка данных ----------
+        //Загрузка данных
 
         private void Form1_Load(object sender, EventArgs e)
         {
@@ -196,7 +212,7 @@ ORDER BY students.number_st";
             }
         }
 
-        // ---------- Остальная логика CRUD (без изменений) ----------
+        //Остальная логика CRUD
 
         private bool TryGetCellString(DataGridViewRow row, out string value, params string[] columnNames)
         {

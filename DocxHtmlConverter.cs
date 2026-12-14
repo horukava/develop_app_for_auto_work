@@ -10,10 +10,8 @@ using System.Xml.Linq;
 
 namespace NIR
 {
-    /// <summary>
     /// Конвертер .docx → HTML для просмотра «как в Word».
     /// Таблицы: сетка колонок, colspan/rowspan, поля ячеек, границы.
-    /// </summary>
     public static class DocxHtmlConverter
     {
         private static readonly XNamespace W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
@@ -78,7 +76,7 @@ namespace NIR
 <body><div class=""page"">{content}</div></body></html>";
         }
 
-        // ---------- Общие помощники ----------
+        //Общие помощники
 
         private static double Num(XAttribute a) =>
             double.TryParse((string)a, NumberStyles.Any, CultureInfo.InvariantCulture, out double v) ? v : 0;
@@ -130,7 +128,7 @@ namespace NIR
                 return "";
             }
 
-            // ---------- Абзацы ----------
+            //Абзацы 
 
             private string RenderParagraph(XElement p)
             {
@@ -194,7 +192,7 @@ namespace NIR
                 return css.ToString();
             }
 
-            // ---------- Runs ----------
+            //Runs
 
             private string RenderRun(XElement r, XElement pPr)
             {
@@ -245,7 +243,7 @@ namespace NIR
                 return css.ToString();
             }
 
-            // ---------- Таблицы ----------
+            //Таблицы
 
             private sealed class TableCell
             {
@@ -423,7 +421,7 @@ namespace NIR
                 return $"border-{side}:{px.ToString("0.##", CultureInfo.InvariantCulture)}px {style} #{color};";
             }
 
-            // ---------- Картинки ----------
+            //Картинки
 
             private string RenderImage(XElement drawing)
             {
@@ -459,7 +457,7 @@ namespace NIR
                 return $"<img src=\"data:{mime};base64,{Convert.ToBase64String(ms.ToArray())}\" style=\"{size}\"/>";
             }
 
-            // ---------- Стили: наследование + прямое форматирование ----------
+            //Стили: наследование + прямое форматирование
 
             private XElement EffectivePPr(XElement p)
             {
